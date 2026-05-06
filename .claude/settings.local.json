@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(claude-api)",
+      "Bash(dir /b)",
+      "Bash(npm --version)",
+      "Bash(npm show *)",
+      "Bash(npx create-next-app@14 . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --no-eslint --yes)",
+      "Bash(npx create-next-app@14 . --typescript --tailwind --app --no-src-dir --import-alias \"@/*\" --no-eslint --yes --skip-install)",
+      "Bash(npx create-next-app@14 *)",
+      "Read(//c/Users/Huy Doan/speak-eval-tmp/**)",
+      "Bash(npm install *)",
+      "Bash(Get-ChildItem C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp *)",
+      "Bash(cp -r \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/node_modules\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/node_modules\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/package.json\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/package.json\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/package-lock.json\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/package-lock.json\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/tsconfig.json\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/tsconfig.json\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/tailwind.config.ts\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/tailwind.config.ts\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/postcss.config.mjs\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/postcss.config.mjs\")",
+      "Bash(cp \"C:\\\\Users\\\\Huy Doan\\\\speak-eval-tmp/next-env.d.ts\" \"C:\\\\Users\\\\Huy Doan\\\\demo_project/next-env.d.ts\")",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Read(//tmp/**)",
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__query-docs",
+      "Bash(npm uninstall *)",
+      "PowerShell(Out-Null *)",
+      "PowerShell(Get-Job *)"
+    ]
+  }
+}
