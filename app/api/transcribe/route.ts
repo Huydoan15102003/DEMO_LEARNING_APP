@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { uploadAudio, createTranscript, pollTranscript } from '@/lib/assemblyai';
+import { createTranscript, pollTranscript } from '@/lib/assemblyai';
 import { Utterance } from '@/lib/types';
 
 export const runtime = 'nodejs';
@@ -7,14 +7,10 @@ export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
   try {
-    const formData = await req.formData();
-    const file = formData.get('audio') as File | null;
-    if (!file) return NextResponse.json({ error: 'No audio file provided' }, { status: 400 });
+    const { audioUrl } = (await req.json()) as { audioUrl: string };
+    if (!audioUrl) return NextResponse.json({ error: 'No audio URL provided' }, { status: 400 });
 
-    const buffer = Buffer.from(await file.arrayBuffer());
-
-    const uploadUrl = await uploadAudio(buffer);
-    const transcriptId = await createTranscript(uploadUrl);
+    const transcriptId = await createTranscript(audioUrl);
     const transcript = await pollTranscript(transcriptId);
 
     if (!transcript.utterances || transcript.utterances.length === 0) {

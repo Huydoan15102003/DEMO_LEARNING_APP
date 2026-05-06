@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { upload } from '@vercel/blob/client';
 import { EvaluationResult, Utterance, ProcessingPhase } from '@/lib/types';
 import UploadForm from '@/components/UploadForm';
 import ProcessingStatus from '@/components/ProcessingStatus';
@@ -18,15 +19,19 @@ export default function EvaluationPage() {
     setUtterances([]);
 
     try {
-      // Build FormData before first await so 'transcribing' is the phase that renders
-      // (React batches all synchronous setPhase calls before the first await)
-      const formData = new FormData();
-      formData.append('audio', file);
-      setPhase('transcribing');
+      // Upload directly from browser to Vercel Blob (bypasses Vercel's 4.5 MB function limit)
+      setPhase('uploading');
+      const blob = await upload(file.name, file, {
+        access: 'public',
+        handleUploadUrl: '/api/upload',
+        multipart: true,
+      });
 
+      setPhase('transcribing');
       const transcribeRes = await fetch('/api/transcribe', {
         method: 'POST',
-        body: formData,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ audioUrl: blob.url }),
       });
       if (!transcribeRes.ok) {
         const err = await transcribeRes.json();
@@ -61,7 +66,7 @@ export default function EvaluationPage() {
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Speaking Evaluation</h1>
         <p className="text-gray-500 text-sm mt-1">
-          Upload a class recording (MP3/MP4/WAV). The AI will transcribe, label speakers, and score the student's English.
+          Upload a class recording (MP3/MP4/WAV/M4A). The AI will transcribe, label speakers, and score the student's English.
         </p>
       </div>
 

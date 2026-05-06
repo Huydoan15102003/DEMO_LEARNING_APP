@@ -9,19 +9,6 @@ function headers() {
   };
 }
 
-export async function uploadAudio(buffer: Buffer): Promise<string> {
-  const res = await fetch(`${BASE}/v2/upload`, {
-    method: 'POST',
-    headers: {
-      Authorization: process.env.ASSEMBLYAI_API_KEY!,
-    },
-    body: buffer as unknown as BodyInit,
-  });
-  if (!res.ok) throw new Error(`AssemblyAI upload failed: ${res.status} ${await res.text()}`);
-  const data = await res.json();
-  return data.upload_url as string;
-}
-
 export async function createTranscript(audioUrl: string): Promise<string> {
   const res = await fetch(`${BASE}/v2/transcript`, {
     method: 'POST',
